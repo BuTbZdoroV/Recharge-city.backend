@@ -1,0 +1,36 @@
+
+x-environment: &default-env
+  PROFILE: ${PROFILE:-dev}
+
+services:
+
+  sms_service_db:
+    image: mongo:6.0
+    container_name: sms_service_db
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: butbzdorov
+      MONGO_INITDB_ROOT_PASSWORD: 102938asd
+      MONGO_INITDB_DATABASE: sms_service_db
+    networks: [ microservices-net ]
+
+
+
+  metrics_service_db:
+    image: mongo:6.0
+    container_name: metrics_service_db
+    ports:
+      - "27018:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: butbzdorov
+      MONGO_INITDB_ROOT_PASSWORD: 102938asd
+      MONGO_INITDB_DATABASE: metrics_service_db
+    networks: [ microservices-net ]
+
+
+
+
+networks:
+  microservices-net:
+    driver: bridge
